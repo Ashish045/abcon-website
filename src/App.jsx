@@ -8,15 +8,21 @@ import {
   Zap,
   Target,
   Maximize,
-  ArrowUpRight
+  ArrowUpRight,
+  CreditCard,
+  Monitor,
+  ShoppingCart,
+  Share2,
+  TrendingUp,
+  Layout
 } from 'lucide-react';
 import './index.css';
 
 function App() {
   useEffect(() => {
     const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
+      threshold: 0.15,
+      rootMargin: '0px 0px -10% 0px'
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -70,18 +76,31 @@ function App() {
             </div>
           </div>
           <div className="hero-visual reveal">
-            <div className="hero-image-placeholder">
+            <div style={{
+              width: '100%',
+              aspectRatio: '4/5',
+              background: 'linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%)',
+              borderRadius: 'var(--radius-lg)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              border: '1px solid var(--border)',
+              boxShadow: 'var(--shadow-premium)',
+              position: 'relative'
+            }}>
               {/* Abstract Visual Shape */}
               <div style={{
                 width: '70%',
                 height: '60%',
                 background: 'rgba(255,255,255,0.8)',
+                backdropFilter: 'blur(10px)',
                 borderRadius: '16px',
                 boxShadow: '0 30px 60px rgba(0,0,0,0.05)',
                 display: 'flex',
                 flexDirection: 'column',
                 padding: '24px',
-                gap: '16px'
+                gap: '16px',
+                border: '1px solid rgba(255,255,255,0.5)'
               }}>
                 <div style={{ height: '12px', width: '40%', background: '#E2E8F0', borderRadius: '6px' }}></div>
                 <div style={{ height: '32px', width: '90%', background: '#F1F5F9', borderRadius: '8px' }}></div>
@@ -94,16 +113,34 @@ function App() {
                 position: 'absolute',
                 bottom: '10%',
                 right: '5%',
-                width: '120px',
-                height: '120px',
+                width: '100px',
+                height: '100px',
                 background: 'white',
                 borderRadius: '24px',
                 boxShadow: '0 20px 40px rgba(0,0,0,0.08)',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center'
+                justifyContent: 'center',
+                border: '1px solid var(--border)'
               }}>
                 <Target size={32} color="var(--primary)" />
+              </div>
+               {/* Small floating pulse */}
+               <div style={{
+                position: 'absolute',
+                top: '15%',
+                left: '10%',
+                width: '60px',
+                height: '60px',
+                background: 'white',
+                borderRadius: '16px',
+                boxShadow: '0 10px 20px rgba(0,0,0,0.04)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                border: '1px solid var(--border)'
+              }}>
+                <Maximize size={24} color="var(--primary)" />
               </div>
             </div>
           </div>
@@ -150,7 +187,32 @@ function App() {
                   Learn More <ArrowUpRight size={16} />
                 </a>
               </div>
-              <div className="service-visual reveal" style={{ width: '400px', height: '240px', background: '#F8FAFF', borderRadius: '24px', border: '1px solid var(--border)' }}></div>
+              <div className="service-visual reveal">
+                <div style={{ 
+                  width: '100%', 
+                  aspectRatio: '16/10', 
+                  background: 'linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 100%)', 
+                  borderRadius: '24px', 
+                  border: '1px solid var(--border)', 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  justifyContent: 'center',
+                  boxShadow: 'var(--shadow-premium)'
+                }}>
+                  <div style={{
+                    width: '80px',
+                    height: '80px',
+                    background: 'rgba(0, 82, 255, 0.05)',
+                    borderRadius: '20px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    border: '1px solid rgba(0, 82, 255, 0.1)'
+                  }}>
+                    <CreditCard size={40} color="var(--primary)" />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -163,7 +225,32 @@ function App() {
                 <h2>Website Development</h2>
                 <p>Modern websites that represent your brand and convert visitors into loyal customers.</p>
               </div>
-              <div className="service-visual reveal" style={{ width: '400px', height: '240px', background: '#F8FAFF', borderRadius: '24px', border: '1px solid var(--border)' }}></div>
+              <div className="service-visual reveal">
+                <div style={{ 
+                  width: '100%', 
+                  aspectRatio: '16/10', 
+                  background: 'linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 100%)', 
+                  borderRadius: '24px', 
+                  border: '1px solid var(--border)', 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  justifyContent: 'center',
+                  boxShadow: 'var(--shadow-premium)'
+                }}>
+                  <div style={{
+                    width: '80px',
+                    height: '80px',
+                    background: 'rgba(0, 82, 255, 0.05)',
+                    borderRadius: '20px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    border: '1px solid rgba(0, 82, 255, 0.1)'
+                  }}>
+                    <Layout size={40} color="var(--primary)" />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -176,7 +263,32 @@ function App() {
                 <h2>E-commerce</h2>
                 <p>Sell online with powerful, scalable systems designed to handle modern retail demands.</p>
               </div>
-              <div className="service-visual reveal" style={{ width: '400px', height: '240px', background: '#F8FAFF', borderRadius: '24px', border: '1px solid var(--border)' }}></div>
+              <div className="service-visual reveal">
+                 <div style={{ 
+                  width: '100%', 
+                  aspectRatio: '16/10', 
+                  background: 'linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 100%)', 
+                  borderRadius: '24px', 
+                  border: '1px solid var(--border)', 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  justifyContent: 'center',
+                  boxShadow: 'var(--shadow-premium)'
+                }}>
+                  <div style={{
+                    width: '80px',
+                    height: '80px',
+                    background: 'rgba(0, 82, 255, 0.05)',
+                    borderRadius: '20px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    border: '1px solid rgba(0, 82, 255, 0.1)'
+                  }}>
+                    <ShoppingCart size={40} color="var(--primary)" />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -189,7 +301,32 @@ function App() {
                 <h2>Social Media</h2>
                 <p>Build and manage your digital presence with professional content and strategic management.</p>
               </div>
-              <div className="service-visual reveal" style={{ width: '400px', height: '240px', background: '#F8FAFF', borderRadius: '24px', border: '1px solid var(--border)' }}></div>
+              <div className="service-visual reveal">
+                <div style={{ 
+                  width: '100%', 
+                  aspectRatio: '16/10', 
+                  background: 'linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 100%)', 
+                  borderRadius: '24px', 
+                  border: '1px solid var(--border)', 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  justifyContent: 'center',
+                  boxShadow: 'var(--shadow-premium)'
+                }}>
+                  <div style={{
+                    width: '80px',
+                    height: '80px',
+                    background: 'rgba(0, 82, 255, 0.05)',
+                    borderRadius: '20px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    border: '1px solid rgba(0, 82, 255, 0.1)'
+                  }}>
+                    <TrendingUp size={40} color="var(--primary)" />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -201,15 +338,18 @@ function App() {
           <span className="hero-tagline">Flagship</span>
           <h2>Smart POS Billing</h2>
           <p>Simple, fast, and reliable billing for modern businesses. Remove the friction from your checkout process.</p>
-          <div className="product-visual-large">
-            {/* Minimal UI Visual */}
-            <div style={{ height: '100%', width: '100%', padding: '40px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              <div style={{ display: 'flex', gap: '20px' }}>
-                <div style={{ background: '#F1F5F9', flex: 1, height: '120px', borderRadius: '16px' }}></div>
-                <div style={{ background: '#F1F5F9', flex: 1, height: '120px', borderRadius: '16px' }}></div>
-                <div style={{ background: '#F1F5F9', flex: 1, height: '120px', borderRadius: '16px' }}></div>
-              </div>
-              <div style={{ background: '#F8FAFC', flex: 1, borderRadius: '16px', border: '1px dashed var(--border)' }}></div>
+          <div className="product-visual-large" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'white' }}>
+            <div style={{
+              width: '120px',
+              height: '120px',
+              background: 'rgba(0, 82, 255, 0.05)',
+              borderRadius: '32px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              border: '1px solid rgba(0, 82, 255, 0.1)'
+            }}>
+              <CreditCard size={60} color="var(--primary)" />
             </div>
           </div>
         </div>
